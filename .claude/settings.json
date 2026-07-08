@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__playwright__browser_fill_form",
+      "mcp__playwright__browser_close"
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- background -->
+  <rect x="0" y="0" width="1280" height="640" fill="#ffffff"/>
+
+  <!-- title -->
+  <text x="640" y="28" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">Oncall Roster — High-Level Architecture</text>
+
+  <!-- ================= MAIN FLOW ================= -->
+
+  <!-- Client row -->
+  <rect x="40" y="50" width="820" height="50" rx="8" fill="#eef2f7" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="450" y="80" text-anchor="middle" font-size="14" fill="#0f172a">API Consumers  (curl / frontend UI — future)</text>
+
+  <!-- arrow client -> routes -->
+  <line x1="450" y1="100" x2="450" y2="138" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Routes row (5 cols) -->
+  <g font-size="12.5" fill="#0f172a">
+    <rect x="40"    y="140" width="150" height="70" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="115"   y="180" text-anchor="middle">Teams Routes</text>
+
+    <rect x="207.5" y="140" width="150" height="70" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="282.5" y="180" text-anchor="middle">Engineers Routes</text>
+
+    <rect x="375"   y="140" width="150" height="70" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="450"   y="180" text-anchor="middle">Oncall Routes</text>
+
+    <rect x="542.5" y="140" width="150" height="70" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="617.5" y="180" text-anchor="middle">PTO Routes</text>
+
+    <rect x="710"   y="140" width="150" height="70" rx="8" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="785"   y="180" text-anchor="middle">Swap Routes</text>
+  </g>
+  <text x="450" y="128" text-anchor="middle" font-size="11" fill="#64748b">HTTP Layer — validation only, no business logic</text>
+
+  <!-- arrows routes -> services -->
+  <line x1="115"   y1="210" x2="115"   y2="243" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="282.5" y1="210" x2="282.5" y2="243" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="450"   y1="210" x2="450"   y2="243" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="617.5" y1="210" x2="617.5" y2="243" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="785"   y1="210" x2="785"   y2="243" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Service row (5 cols) -->
+  <g font-size="11.5" fill="#0f172a">
+    <rect x="40"    y="245" width="150" height="70" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="115"   y="284" text-anchor="middle">TeamService</text>
+
+    <rect x="207.5" y="245" width="150" height="70" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="282.5" y="284" text-anchor="middle">EngineerService</text>
+
+    <rect x="375"   y="245" width="150" height="70" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="450"   y="278" text-anchor="middle">SchedulingService</text>
+    <text x="450"   y="293" text-anchor="middle" font-size="10.5" fill="#166534">(fairness engine)</text>
+
+    <rect x="542.5" y="245" width="150" height="70" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="617.5" y="278" text-anchor="middle">PTOService</text>
+    <text x="617.5" y="293" text-anchor="middle" font-size="10.5" fill="#166534">(conflict check)</text>
+
+    <rect x="710"   y="245" width="150" height="70" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="785"   y="278" text-anchor="middle">SwapService</text>
+    <text x="785"   y="293" text-anchor="middle" font-size="10.5" fill="#166534">(ranking + apply)</text>
+  </g>
+  <text x="450" y="233" text-anchor="middle" font-size="11" fill="#64748b">Service Layer — business logic lives here</text>
+
+  <!-- arrows services -> repos -->
+  <line x1="115"   y1="315" x2="115"   y2="348" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="282.5" y1="315" x2="282.5" y2="348" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="450"   y1="315" x2="450"   y2="348" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="617.5" y1="315" x2="617.5" y2="348" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="785"   y1="315" x2="785"   y2="348" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Repository interfaces row (5 cols) -->
+  <g font-size="11" fill="#0f172a">
+    <rect x="40"    y="350" width="150" height="70" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="115"   y="389" text-anchor="middle">TeamRepository</text>
+
+    <rect x="207.5" y="350" width="150" height="70" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="282.5" y="389" text-anchor="middle">EngineerRepository</text>
+
+    <rect x="375"   y="350" width="150" height="70" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="450"   y="389" text-anchor="middle">RotationRepository</text>
+
+    <rect x="542.5" y="350" width="150" height="70" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="617.5" y="389" text-anchor="middle">PTORepository</text>
+
+    <rect x="710"   y="350" width="150" height="70" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="785"   y="389" text-anchor="middle">SwapRepository</text>
+  </g>
+  <text x="450" y="338" text-anchor="middle" font-size="11" fill="#64748b">Repository Interfaces — the DB swap boundary</text>
+
+  <!-- merge arrow repos -> adapters -->
+  <line x1="450" y1="420" x2="450" y2="453" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Adapters row -->
+  <rect x="40"  y="455" width="390" height="90" rx="8" fill="#ede9fe" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="235" y="490" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0f172a">In-Memory Adapters (current)</text>
+  <text x="235" y="508" text-anchor="middle" font-size="11" fill="#4c1d95">Map-based store, resettable per process</text>
+
+  <rect x="470" y="455" width="390" height="90" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="665" y="490" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0f172a">Real DB Adapters (future)</text>
+  <text x="665" y="508" text-anchor="middle" font-size="11" fill="#4c1d95">e.g. Postgres via Prisma — same interfaces</text>
+
+  <!-- swap arrow between adapters -->
+  <line x1="430" y1="500" x2="468" y2="500" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="450" y="465" text-anchor="middle" font-size="10" fill="#7c3aed">swap</text>
+
+  <!-- note -->
+  <rect x="40" y="555" width="820" height="50" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="450" y="576" text-anchor="middle" font-size="12" fill="#334155">Services depend only on the repository interfaces above.</text>
+  <text x="450" y="593" text-anchor="middle" font-size="12" fill="#334155">Moving to a real database means replacing the adapters row only — no service/route changes.</text>
+
+  <!-- ================= SIDE PANEL ================= -->
+
+  <!-- Legend -->
+  <rect x="900" y="50" width="340" height="140" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="915" y="70" font-size="13" font-weight="700" fill="#0f172a">Legend</text>
+
+  <rect x="915" y="80"  width="14" height="14" fill="#eef2f7" stroke="#94a3b8"/>
+  <text x="936" y="91" font-size="11" fill="#0f172a">Client / consumers</text>
+
+  <rect x="915" y="99"  width="14" height="14" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="936" y="110" font-size="11" fill="#0f172a">HTTP routes</text>
+
+  <rect x="915" y="118" width="14" height="14" fill="#dcfce7" stroke="#22c55e"/>
+  <text x="936" y="129" font-size="11" fill="#0f172a">Services (business logic)</text>
+
+  <rect x="915" y="137" width="14" height="14" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="936" y="148" font-size="11" fill="#0f172a">Repository interfaces</text>
+
+  <rect x="915" y="156" width="14" height="14" fill="#ede9fe" stroke="#8b5cf6"/>
+  <text x="936" y="167" font-size="11" fill="#0f172a">In-memory adapter (current)</text>
+
+  <rect x="915" y="175" width="14" height="14" fill="#ffffff" stroke="#8b5cf6" stroke-dasharray="3 2"/>
+  <text x="936" y="186" font-size="11" fill="#0f172a">Real DB adapter (future)</text>
+
+  <!-- Domain Model -->
+  <rect x="900" y="205" width="340" height="175" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="915" y="225" font-size="13" font-weight="700" fill="#0f172a">Domain Model</text>
+  <text x="915" y="245" font-size="11" fill="#0f172a"><tspan font-weight="600">Team</tspan> — members, rotation config</text>
+  <text x="915" y="264" font-size="11" fill="#0f172a"><tspan font-weight="600">Engineer</tspan> — belongs to teams</text>
+  <text x="915" y="283" font-size="11" fill="#0f172a"><tspan font-weight="600">RotationSlot</tspan> — dated shift,</text>
+  <text x="927" y="299" font-size="11" fill="#0f172a">primary + secondary engineer</text>
+  <text x="915" y="318" font-size="11" fill="#0f172a"><tspan font-weight="600">PTO</tspan> — engineer, date range</text>
+  <text x="915" y="337" font-size="11" fill="#0f172a"><tspan font-weight="600">SwapRequest</tspan> — slot, requester,</text>
+  <text x="927" y="353" font-size="11" fill="#0f172a">candidate, status</text>
+
+  <!-- Core Algorithms -->
+  <rect x="900" y="395" width="340" height="205" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="915" y="415" font-size="13" font-weight="700" fill="#0f172a">Core Algorithms</text>
+
+  <text x="915" y="435" font-size="11.5" font-weight="600" fill="#166534">1. Fair Auto-Scheduling</text>
+  <text x="915" y="451" font-size="10.5" fill="#334155">Weighted round-robin by trailing</text>
+  <text x="915" y="465" font-size="10.5" fill="#334155">oncall load; skips PTO conflicts.</text>
+
+  <text x="915" y="486" font-size="11.5" font-weight="600" fill="#166534">2. Swap Suggestion Ranking</text>
+  <text x="915" y="502" font-size="10.5" fill="#334155">Top 5 candidates, sorted by soonest</text>
+  <text x="915" y="516" font-size="10.5" fill="#334155">next oncall after requester's PTO ends.</text>
+
+  <text x="915" y="537" font-size="11.5" font-weight="600" fill="#166534">3. Primary → Secondary Promotion</text>
+  <text x="915" y="553" font-size="10.5" fill="#334155">On shift end, secondary rolls into</text>
+  <text x="915" y="567" font-size="10.5" fill="#334155">primary; new secondary chosen by</text>
+  <text x="915" y="581" font-size="10.5" fill="#334155">the fairness rule above.</text>
+
+  <!-- footer -->
+  <text x="640" y="625" text-anchor="middle" font-size="11" fill="#94a3b8">See BUILD_PLAN.md for full detail on algorithms, API surface, and migration path.</text>
+</svg>

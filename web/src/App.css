@@ -1,0 +1,316 @@
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 24px 48px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+}
+
+.app-header h1 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 4px;
+}
+
+.view-toggle button {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 6px;
+}
+
+.view-toggle button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+/* --- search panels (team + engineer) --- */
+
+.search-panel {
+  margin-bottom: 20px;
+}
+
+.search-panel input {
+  width: 100%;
+  max-width: 360px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.search-results {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  max-width: 360px;
+}
+
+.search-results li {
+  border-bottom: 1px solid var(--border);
+}
+
+.search-results li:last-child {
+  border-bottom: none;
+}
+
+.search-results button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border: none;
+  background: none;
+  color: var(--text);
+}
+
+.search-results button:hover,
+.search-results button.selected {
+  background: var(--accent-bg);
+}
+
+/* --- team calendar page --- */
+
+.current-oncall {
+  margin-bottom: 16px;
+}
+
+/* --- calendar grid (Phase 10) --- */
+
+.calendar-grid {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.calendar-header h3 {
+  margin: 0;
+}
+
+.calendar-header button {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 4px 10px;
+}
+
+.calendar-weekdays,
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.weekday-label {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  opacity: 0.7;
+  padding: 4px 0;
+}
+
+.shift-cell {
+  min-height: 68px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+.shift-cell.block-start {
+  border-left: 2px solid var(--accent);
+}
+
+.shift-cell.today {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.shift-cell.dimmed {
+  opacity: 0.4;
+}
+
+.cell-date {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.cell-assignments .primary {
+  font-weight: 700;
+}
+
+.cell-assignments .secondary {
+  opacity: 0.85;
+}
+
+.cell-empty {
+  color: var(--text);
+  opacity: 0.5;
+  font-style: italic;
+}
+
+/* --- engineer schedule page (Phase 11) --- */
+
+.shift-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.shift-list li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.role-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+}
+
+.role-badge.primary {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.team-name {
+  font-weight: 600;
+}
+
+.date-range {
+  opacity: 0.8;
+}
+
+/* --- PTO & swap page (Phase 12) --- */
+
+.pto-swap-page section {
+  margin-bottom: 24px;
+}
+
+.pto-form {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.pto-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.pto-form input {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.pto-form button {
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: white;
+  border-radius: 6px;
+}
+
+.pto-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.suggestion-list,
+.swap-request-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.suggestion-list li,
+.swap-request-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.suggestion-list button,
+.swap-request-list button {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 6px;
+}
+
+.status-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  text-transform: capitalize;
+}
+
+.status-badge.applied {
+  color: var(--success);
+}
+
+.status-badge.rejected {
+  color: var(--danger);
+}
+
+/* --- shared helpers --- */
+
+.hint {
+  opacity: 0.7;
+  padding: 8px 0;
+}
+
+.muted {
+  opacity: 0.7;
+  font-size: 12px;
+}
+
+.error {
+  color: var(--danger);
+}
